@@ -112,7 +112,7 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:30px 0 40px;margin-top
       <a class="btn btn-ghost" href="https://github.com/deebhub/Qibla-Muslim/releases">كل الإصدارات</a>
     </div>
     <div class="meta">
-      <span>الإصدار <b>3.4.0</b></span>
+      <span>الإصدار <b id="ver-num">4.0.0</b></span>
       <span>الحجم <b>٢١ ميجا</b></span>
       <span>أندرويد <b>6.0 وأحدث</b></span>
       <span>بدون <b>اشتراكات</b></span>
@@ -179,7 +179,7 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:30px 0 40px;margin-top
   </div>
 </footer>
 
-<script type="application/ld+json">
+<script type="application/ld+json" id="app-ldjson">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -188,7 +188,7 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:30px 0 40px;margin-top
   "url": "https://deebhub.github.io/Qibla-Muslim/",
   "operatingSystem": "Android 6.0+",
   "applicationCategory": "LifestyleApplication",
-  "softwareVersion": "3.4.0",
+  "softwareVersion": "4.0.0",
   "fileSize": "21MB",
   "inLanguage": "ar",
   "downloadUrl": "https://github.com/deebhub/Qibla-Muslim/releases/latest/download/com.deebhub.qiblamuslim",
@@ -214,6 +214,27 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:30px 0 40px;margin-top
       "acceptedAnswer": { "@type": "Answer", "text": "من صفحة الإصدارات على جيت هاب، أو من داخل التطبيق الذي يعرض تنبيهاً عند نزول إصدار أحدث." } }
   ]
 }
+</script>
+<script>
+(function(){
+  var el=document.getElementById('ver-num');
+  var ld=document.getElementById('app-ldjson');
+  fetch('https://api.github.com/repos/deebhub/Qibla-Muslim/releases/latest',{headers:{'Accept':'application/vnd.github+json'}})
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(d){
+      if(!d||!d.tag_name) return;
+      var v=String(d.tag_name).replace(/^v/i,'');
+      if(el) el.textContent=v;
+      if(ld){
+        try{
+          var j=JSON.parse(ld.textContent);
+          j.softwareVersion=v;
+          ld.textContent=JSON.stringify(j,null,2);
+        }catch(e){}
+      }
+    })
+    .catch(function(){});
+})();
 </script>
 </body>
 </html>
