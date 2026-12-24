@@ -96,8 +96,27 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:30px 0 40px;margin-top
 @media(max-width:520px){.hero{padding:44px 0 34px}.icon{width:92px;height:92px;border-radius:24px}
   .btn{width:100%;justify-content:center}section{padding:40px 0}}
 </style>
+<style>
+.dlbar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:nowrap;padding:9px 14px;
+  text-decoration:none;background:linear-gradient(180deg,rgba(232,205,133,.16),rgba(232,205,133,.05));
+  border-bottom:1px solid rgba(232,205,133,.22);font-size:13.5px;color:#f7e7b8}
+.dlbar .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f7e7b8}
+.dlbar .b{flex:0 0 auto;background:linear-gradient(180deg,#f3e2b4,#c19e45);color:#1a1405;font-weight:700;
+  border-radius:999px;padding:5px 14px;font-size:13px;white-space:nowrap}
+.dlend{padding:0 0 40px}
+.dlcard{border:1px solid rgba(232,205,133,.34);border-radius:20px;padding:18px;text-align:center;
+  background:linear-gradient(180deg,rgba(232,205,133,.12),rgba(232,205,133,.03))}
+.dlcard .t{display:block;color:#f7e7b8;font-weight:700;font-size:15px}
+.dlcard .btn{margin-top:12px;display:inline-flex}
+@media(max-width:400px){.dlbar{font-size:12px;gap:8px;padding:8px 10px}.dlbar .b{padding:5px 11px;font-size:12.5px}}
+</style>
 </head>
 <body>
+<a class="dlbar" href="https://github.com/deebhub/Qibla-Muslim/releases/latest/download/com.deebhub.qiblamuslim" rel="nofollow">
+  <span class="t">مجاني · بدون إنترنت · بدون إعلانات · متكامل</span>
+  <span class="b">حمّل التطبيق ⬇</span>
+</a>
+
 
 <header class="hero">
   <div class="wrap">
@@ -115,7 +134,7 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:30px 0 40px;margin-top
     <div class="meta">
       <span>الإصدار <b id="ver-num">4.0.0</b></span>
       <span>الحجم <b>٢١ ميجا</b></span>
-      <span>أندرويد <b>10 وأحدث</b></span>
+      <span>أندرويد <b>٧ وأحدث</b></span>
       <span>بدون <b>اشتراكات</b></span>
     </div>
   </div>
@@ -157,6 +176,21 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:30px 0 40px;margin-top
 
 <section>
   <div class="wrap">
+    <h2>أدوات الموقع</h2>
+    <p class="sub">نفس أدوات التطبيق، لكن على الويب ومن غير تحميل.</p>
+    <div class="grid">
+      <a class="card" href="prayer/"><div class="ico">🕌</div><h3>مواقيت الصلاة</h3><p>مواقيت اليوم في عشرين مدينة مصرية، وجداول شهرية وسنوية وإمساكية رمضان جاهزة للطباعة.</p></a>
+      <a class="card" href="qibla/"><div class="ico">🧭</div><h3>اتجاه القبلة</h3><p>درجة القبلة من مدينتك، وبوصلة تلف مع موبايلك، وطريقة تحديدها لو الجهاز مش بيدعم البوصلة.</p></a>
+      <a class="card" href="adhkar/"><div class="ico">📿</div><h3>الأذكار</h3><p>أذكار الصباح والمساء والنوم وبعد الصلاة، وباقي أبواب حصن المسلم، بتخريج كل ذكر.</p></a>
+      <a class="card" href="names/"><div class="ico">✨</div><h3>أسماء الله الحسنى</h3><p>التسعة والتسعون اسماً، كل اسم بمعناه ودليله من القرآن والسنة.</p></a>
+      <a class="card" href="events/"><div class="ico">📅</div><h3>المناسبات</h3><p>مناسبات سنة ١٤٤٨ الهجرية بالتواريخ الميلادية، مع دليل كل مناسبة.</p></a>
+      <a class="card" href="ramadan/"><div class="ico">🌙</div><h3>رمضان ١٤٤٨</h3><p>إمساكية رمضان لكل مدينة، بعدّاد للسحور والإفطار.</p></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
     <h2>أسئلة شائعة</h2>
     <p class="sub">أكتر حاجات بتتسأل عن التطبيق.</p>
     <div class="faq">
@@ -169,6 +203,13 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:30px 0 40px;margin-top
   </div>
 </section>
 
+<section class="dlend">
+  <div class="wrap"><div class="dlcard">
+    <span class="t">مجاني · بدون إنترنت · بدون إعلانات · متكامل</span>
+    <a class="btn btn-main" href="https://github.com/deebhub/Qibla-Muslim/releases/latest/download/com.deebhub.qiblamuslim" rel="nofollow">حمّل تطبيق قبلة المسلم</a>
+  </div></div>
+</section>
+
 <footer>
   <div class="wrap">
     <div class="links">
@@ -177,6 +218,10 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:30px 0 40px;margin-top
       <a href="https://deebhub.blogspot.com">موقع المطوّر</a>
       <a href="prayer/cairo/">مواقيت الصلاة في القاهرة</a>
       <a href="prayer/">مواقيت الصلاة في مدن مصر</a>
+      <a href="qibla/">اتجاه القبلة</a>
+      <a href="adhkar/">الأذكار</a>
+      <a href="names/">أسماء الله الحسنى</a>
+      <a href="events/">المناسبات</a>
       <a href="privacy.html">سياسة الخصوصية</a>
     </div>
     <p class="copy">© 2026 Deeb Hub — قبلة المسلم. صُنع لخدمة المسلمين.</p>
@@ -190,10 +235,10 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:30px 0 40px;margin-top
   "name": "قبلة المسلم",
   "alternateName": "Muslim Qibla",
   "url": "https://deebhub.github.io/Qibla-Muslim/",
-  "operatingSystem": "Android 10+",
+  "operatingSystem": "Android 7.0+",
   "applicationCategory": "LifestyleApplication",
   "softwareVersion": "4.0.0",
-  "fileSize": "21MB",
+  "fileSize": "22MB",
   "inLanguage": "ar",
   "downloadUrl": "https://github.com/deebhub/Qibla-Muslim/releases/latest/download/com.deebhub.qiblamuslim",
   "installUrl": "https://github.com/deebhub/Qibla-Muslim/releases/latest/download/com.deebhub.qiblamuslim",

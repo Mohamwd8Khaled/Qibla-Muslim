@@ -5,7 +5,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const SITE = 'https://deebhub.github.io/Qibla-Muslim';
-const ASSET_V = '3';
+const ASSET_V = '4';
+const DL_URL = 'https://github.com/deebhub/Qibla-Muslim/releases/latest/download/com.deebhub.qiblamuslim';
+/* شريط تحميل التطبيق: سطر واحد وزر واحد، أعلى كل صفحة وفي آخرها */
+const ctaBar = () => `<a class="dlbar" href="${DL_URL}" rel="nofollow">
+  <span class="t">مجاني · بدون إنترنت · بدون إعلانات · متكامل</span>
+  <span class="b">حمّل التطبيق ⬇</span>
+</a>`;
+const ctaEnd = () => `<section class="wrap dlend">
+  <div class="dlcard">
+    <span class="t">مجاني · بدون إنترنت · بدون إعلانات · متكامل</span>
+    <a class="btn" href="${DL_URL}" rel="nofollow">حمّل تطبيق قبلة المسلم</a>
+  </div>
+</section>`;
 const OUT = new URL('../../docs/prayer/', import.meta.url).pathname;
 
 const CITIES = [
@@ -138,6 +150,7 @@ function page(c) {
     </nav>
   </div>
 </header>
+${ctaBar()}
 
 <main>
   <section class="hero">
@@ -201,12 +214,17 @@ function page(c) {
     <div class="chips">${yearChips()}<a href="../../ramadan/1448/${c.slug}/">إمساكية رمضان ١٤٤٨ في ${c.name}</a></div>
   </section>
 </main>
+${ctaEnd()}
 
 <footer>
   <div class="wrap">
     <div class="links">
       <a href="../../">قبلة المسلم</a>
       <a href="../">مواقيت الصلاة في مدن مصر</a>
+      <a href="../../qibla/">اتجاه القبلة</a>
+      <a href="../../adhkar/">الأذكار</a>
+      <a href="../../names/">أسماء الله الحسنى</a>
+      <a href="../../events/">المناسبات</a>
       <a href="../../privacy.html">سياسة الخصوصية</a>
       <a href="https://qiblamuslim.blogspot.com">موقع التطبيق</a>
       <a href="https://github.com/deebhub/Qibla-Muslim">المستودع على جيت هاب</a>
@@ -255,6 +273,7 @@ function indexPage() {
     <nav><a href="../">الرئيسية</a></nav>
   </div>
 </header>
+${ctaBar()}
 <main>
   <section class="hero">
     <div class="wrap">
@@ -280,10 +299,15 @@ function indexPage() {
     <p>اختار المدينة من القايمة فوق، أو حمّل تطبيق قبلة المسلم لو عايز تنبيه قبل كل صلاة واتجاه قبلة بالبوصلة.</p>
   </section>
 </main>
+${ctaEnd()}
 <footer>
   <div class="wrap">
     <div class="links">
       <a href="../">قبلة المسلم</a>
+      <a href="../qibla/">اتجاه القبلة</a>
+      <a href="../adhkar/">الأذكار</a>
+      <a href="../names/">أسماء الله الحسنى</a>
+      <a href="../events/">المناسبات</a>
       <a href="../privacy.html">سياسة الخصوصية</a>
       <a href="https://qiblamuslim.blogspot.com">موقع التطبيق</a>
       <a href="https://github.com/deebhub/Qibla-Muslim">المستودع على جيت هاب</a>
@@ -432,15 +456,21 @@ ${ldHtml}
     </nav>
   </div>
 </header>
+${ctaBar()}
 <main>
 ${body}
 </main>
+${ctaEnd()}
 <footer>
   <div class="wrap">
     <div class="links">
       <a href="${root}">قبلة المسلم</a>
       <a href="${prayer}">مواقيت الصلاة في مدن مصر</a>
       <a href="${ramadan}">إمساكية رمضان ١٤٤٨</a>
+      <a href="${root}qibla/">اتجاه القبلة</a>
+      <a href="${root}adhkar/">الأذكار</a>
+      <a href="${root}names/">أسماء الله الحسنى</a>
+      <a href="${root}events/">المناسبات</a>
       <a href="${root}privacy.html">سياسة الخصوصية</a>
       <a href="https://qiblamuslim.blogspot.com">موقع التطبيق</a>
     </div>

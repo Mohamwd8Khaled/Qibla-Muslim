@@ -1,0 +1,96 @@
+/* مكوّنات صفحات أدوات التطبيق: القبلة، الأذكار، الأسماء الحسنى، المناسبات.
+   بتيجي فوق prayer.css (نفس المتغيرات والهوية). */
+
+/* ---- شريط تحميل التطبيق (أعلى كل صفحة) ---- */
+.dlbar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:nowrap;
+  padding:9px 14px;text-decoration:none;
+  background:linear-gradient(180deg,rgba(232,205,133,.16),rgba(232,205,133,.05));
+  border-bottom:1px solid rgba(232,205,133,.22);font-size:13.5px;color:#f7e7b8}
+.dlbar .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f7e7b8}
+.dlbar .b{flex:0 0 auto;background:linear-gradient(180deg,#f3e2b4,#c19e45);color:#1a1405;
+  font-weight:700;border-radius:999px;padding:5px 14px;font-size:13px;white-space:nowrap}
+.dlbar:hover .b{filter:brightness(1.06)}
+
+/* ---- بطاقة التحميل في آخر الصفحة ---- */
+.dlend{margin:36px auto 0}
+.dlcard{border:1px solid rgba(232,205,133,.34);border-radius:var(--r);padding:18px;text-align:center;
+  background:linear-gradient(180deg,rgba(232,205,133,.12),rgba(232,205,133,.03))}
+.dlcard .t{display:block;color:#f7e7b8;font-weight:700;font-size:15px}
+.dlcard .btn{margin-top:12px}
+
+/* ---- البوصلة ---- */
+.compass{margin:22px auto 0;max-width:420px;display:flex;align-items:center;gap:16px;
+  border:1px solid rgba(232,205,133,.3);border-radius:var(--r);padding:16px;
+  background:linear-gradient(180deg,rgba(232,205,133,.1),rgba(232,205,133,.02))}
+.compass .rose{width:132px;height:132px;flex:0 0 auto}
+.compass .ring{fill:none;stroke:rgba(232,205,133,.35);stroke-width:2}
+.compass .ring2{fill:none;stroke:rgba(232,205,133,.14);stroke-width:1}
+.compass .dir{fill:#a5a196;font-size:13px;font-family:Tajawal,system-ui,sans-serif;text-anchor:middle}
+.compass .needle{transform-box:fill-box;transform-origin:center;transition:transform .12s linear}
+.compass .needle-kaaba{fill:#e8cd85}
+.compass .needle-s{fill:rgba(232,205,133,.28)}
+.compass-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.compass .deg{font-size:32px;font-weight:700;color:#f7e7b8;line-height:1.2;font-variant-numeric:tabular-nums}
+.compass .lbl{font-size:13px;color:var(--text2)}
+.compass .state{font-size:12.5px;color:var(--text3);margin-top:6px;line-height:1.6}
+#enable{margin:14px auto 0;display:block}
+.hero .now{max-width:520px;margin:14px auto 0}
+
+/* ---- الأذكار ---- */
+.dhikrs{display:grid;gap:14px;margin-top:6px}
+.dhikr{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;background:var(--card)}
+.dhikr-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.dhikr .num{font-size:12.5px;color:var(--gold);border:1px solid rgba(232,205,133,.3);
+  border-radius:999px;padding:1px 9px;font-variant-numeric:tabular-nums}
+.dhikr .rep{font-size:12.5px;color:#f7e7b8;background:rgba(232,205,133,.12);
+  border-radius:999px;padding:1px 10px}
+.dhikr p.dh{font-size:17.5px;line-height:2.1;color:var(--text);margin:0 0 6px}
+.dhikr p.dh:last-of-type{margin-bottom:0}
+.dhikr .ref{display:block;margin-top:10px;padding-top:9px;border-top:1px solid rgba(232,205,133,.12);
+  font-size:12.5px;color:var(--text3)}
+.find{width:100%;margin:10px 0 14px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(255,255,255,.03);color:var(--text);font-family:inherit;font-size:14.5px}
+.find:focus{outline:0;border-color:rgba(232,205,133,.5)}
+
+/* ---- الأسماء الحسنى ---- */
+.namegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:6px}
+.name{display:flex;flex-direction:column;gap:1px;border:1px solid var(--line);border-radius:14px;
+  padding:11px 12px;background:var(--card);color:var(--text)}
+.name b{font-size:17px;font-weight:700}
+.name span{font-size:12px;color:var(--text3);line-height:1.6}
+.name:hover{border-color:rgba(232,205,133,.5);background:rgba(232,205,133,.07)}
+@media(min-width:560px){.namegrid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:860px){.namegrid{grid-template-columns:repeat(4,1fr)}}
+.ayah{margin-top:14px;font-size:19px;color:#f7e7b8;line-height:1.9}
+.kicker{font-size:12.5px;color:var(--gold);letter-spacing:.4px;margin-bottom:4px}
+.card.mean p{font-size:16px}
+.card.mean .lbl{font-size:14.5px;color:var(--text2);margin-top:6px}
+.card.mean .expl{font-size:15px;color:var(--text2);margin-top:10px;line-height:1.95}
+.refs{list-style:none;display:grid;gap:10px;margin-top:6px}
+.refs li{display:flex;flex-direction:column;gap:3px;border-top:1px solid rgba(232,205,133,.1);padding-top:9px}
+.refs li:first-child{border-top:0;padding-top:0}
+.refs .src{font-size:16px;line-height:1.95;color:var(--text)}
+.refs .loc{font-size:12.5px;color:var(--text3)}
+blockquote{border-inline-start:3px solid rgba(232,205,133,.4);padding:2px 14px;margin:10px 0;
+  color:var(--text2);font-size:15px;line-height:1.95}
+blockquote cite{display:block;margin-top:4px;font-size:12.5px;color:var(--text3);font-style:normal}
+
+/* ---- المناسبات ---- */
+table.mt.evt td.src{white-space:normal;font-size:12.5px;color:var(--text3)}
+table.mt.evt td.day{text-align:right}
+table.mt.evt td.day b{display:block;color:var(--text)}
+.exp{display:inline-block;margin-top:3px;font-size:11px;color:#f7e7b8;
+  background:rgba(232,205,133,.14);border-radius:999px;padding:1px 8px}
+
+@media(max-width:560px){
+  .compass{flex-direction:row;gap:12px;padding:13px}
+  .compass .rose{width:104px;height:104px}
+  .compass .deg{font-size:26px}
+  table.mt.evt tr{grid-template-columns:1fr 1fr}
+  table.mt.evt td.day{grid-column:1/-1}
+  table.mt.evt td.src{grid-column:1/-1}
+}
+@media(max-width:400px){
+  .dlbar{font-size:12px;gap:8px;padding:8px 10px}
+  .dlbar .b{padding:5px 11px;font-size:12.5px}
+}

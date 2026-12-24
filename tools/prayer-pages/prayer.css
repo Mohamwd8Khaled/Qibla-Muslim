@@ -166,3 +166,22 @@ table.mt tr.today td.day,table.mt tr.today td.hij{color:#f7e7b8}
   table.mt td.fast{grid-column:2/4;flex-direction:row;align-items:baseline;gap:8px}
   table.mt.mt-year tr{grid-template-columns:repeat(2,1fr)}
 }
+
+/* ---- شريط تحميل التطبيق (أعلى كل صفحة) ---- */
+.dlbar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:nowrap;
+  padding:9px 14px;text-decoration:none;
+  background:linear-gradient(180deg,rgba(232,205,133,.16),rgba(232,205,133,.05));
+  border-bottom:1px solid rgba(232,205,133,.22);font-size:13.5px;color:#f7e7b8}
+.dlbar .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f7e7b8}
+.dlbar .b{flex:0 0 auto;background:linear-gradient(180deg,#f3e2b4,#c19e45);color:#1a1405;
+  font-weight:700;border-radius:999px;padding:5px 14px;font-size:13px;white-space:nowrap}
+.dlbar:hover .b{filter:brightness(1.06)}
+.dlend{margin:36px auto 0}
+.dlcard{border:1px solid rgba(232,205,133,.34);border-radius:var(--r);padding:18px;text-align:center;
+  background:linear-gradient(180deg,rgba(232,205,133,.12),rgba(232,205,133,.03))}
+.dlcard .t{display:block;color:#f7e7b8;font-weight:700;font-size:15px}
+.dlcard .btn{margin-top:12px}
+@media(max-width:400px){
+  .dlbar{font-size:12px;gap:8px;padding:8px 10px}
+  .dlbar .b{padding:5px 11px;font-size:12.5px}
+}
