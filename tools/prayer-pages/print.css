@@ -1,0 +1,117 @@
+/* أنماط الطباعة: صفحة بيضاء، جدول واضح، من غير عناصر الشاشة.
+   بيتحمّل بـ media="print" في صفحات الجداول والإمساكية. */
+@page { size: A4 portrait; margin: 12mm; }
+
+html, body {
+  background: #fff !important;
+  color: #111 !important;
+  font-size: 10.5pt;
+  line-height: 1.5;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+a { color: #111 !important; text-decoration: none !important; }
+* { box-shadow: none !important; text-shadow: none !important; }
+
+.bar, .tools-row, .next, .now, .chips, .card, .grid, .faq, .prose,
+.cd, .related, .print-hide, footer .links, footer .copy { display: none !important; }
+footer { display: none !important; }
+
+.print-only { display: block !important; }
+
+main { padding: 0 !important; }
+.wrap { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+
+.hero { padding: 0 0 3mm !important; text-align: right !important; overflow: visible !important; }
+.hero:before { display: none !important; }
+h1 { font-size: 15pt !important; line-height: 1.35 !important; color: #111 !important; letter-spacing: 0 !important; }
+h1 span {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: #111 !important;
+  -webkit-text-fill-color: #111 !important;
+}
+.sub { color: #444 !important; font-size: 9pt !important; margin-top: 1mm !important; }
+.dates { color: #333 !important; justify-content: flex-start !important; font-size: 8.5pt !important; margin-top: 1.5mm !important; }
+.dates b { color: #333 !important; }
+
+h2.sec { font-size: 11pt !important; margin: 2.5mm 0 0.5mm !important; color: #111 !important; }
+.sec .sub2 { color: #444 !important; font-size: 8.2pt !important; margin: 0 0 1.5mm !important; }
+.note { color: #333 !important; font-size: 8.5pt !important; margin-top: 2mm !important; line-height: 1.6 !important; }
+
+.tblwrap {
+  margin-top: 3mm !important;
+  border: 1px solid #999 !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  overflow: visible !important;
+}
+table.mt { width: 100% !important; font-size: 8.8pt !important; }
+table.mt caption {
+  color: #111 !important;
+  font-size: 10pt !important;
+  font-weight: 700 !important;
+  text-align: right !important;
+  padding: 0 0 2mm !important;
+}
+table.mt thead { display: table-header-group; }
+table.mt tr { page-break-inside: avoid; break-inside: avoid; }
+table.mt th, table.mt td {
+  border: 1px solid #bbb !important;
+  padding: 1.5mm 1.4mm !important;
+  color: #111 !important;
+  background: #fff !important;
+  white-space: nowrap !important;
+}
+table.mt thead th { background: #efefef !important; color: #111 !important; font-weight: 700 !important; font-size: 8.4pt !important; }
+table.mt tbody td { font-size: 8.8pt !important; }
+table.mt tr.today td { background: #f6f1e2 !important; color: #111 !important; font-weight: 700 !important; }
+table.mt td.day { text-align: right !important; }
+table.mt td.hij { color: #333 !important; }
+
+.print-foot {
+  margin-top: 3mm !important;
+  color: #444 !important;
+  font-size: 8pt !important;
+  border-top: 1px solid #ccc !important;
+  padding-top: 1.5mm !important;
+}
+
+/* الجدول بيرجع جدول في الطباعة حتى لو الشاشة كانت موبايل */
+table.mt { display: table !important; }
+table.mt tbody { display: table-row-group !important; }
+table.mt thead { display: table-header-group !important; }
+table.mt tr { display: table-row !important; border: 0 !important; padding: 0 !important; margin: 0 !important; background: #fff !important; }
+table.mt th, table.mt td { display: table-cell !important; }
+table.mt td:before { content: none !important; }
+
+/* أعمدة ثابتة في الطباعة عشان الجدول يملا الصفحة بالظبط */
+table.mt { table-layout: fixed !important; width: 100% !important; }
+table.mt th { white-space: normal !important; font-size: 7.2pt !important; padding: 0.7mm 0.8mm !important; }
+table.mt td { font-size: 7.6pt !important; padding: 0.45mm 0.8mm !important; }
+table.mt td.day, table.mt td.hij { white-space: normal !important; }
+
+.warn { padding: 2mm 3mm !important; margin-top: 2mm !important; background: #fff !important; }
+.warn b { font-size: 9pt !important; }
+.warn p { font-size: 8pt !important; margin-top: 1mm !important; line-height: 1.5 !important; color: #222 !important; }
+
+/* الملاحظة المنهجية تطلع فوق الجدول في الطباعة، عشان الجدول يقفل الصفحة */
+.sec:has(> .tblwrap) { display: flex !important; flex-direction: column !important; }
+.sec:has(> .tblwrap) > h2 { order: -4 !important; }
+.sec:has(> .tblwrap) > .sub2 { order: -3 !important; }
+.sec:has(> .tblwrap) > .note { order: -2 !important; }
+.sec:has(> .tblwrap) > .tblwrap { order: 0 !important; }
+.sec:has(> .tblwrap) > .print-foot { order: -1 !important; }
+
+/* ترويسة أقصر للطباعة */
+.hero .sub { display: none !important; }
+table.mt td { padding: 0.4mm 0.8mm !important; }
+.warn p { font-size: 7.6pt !important; line-height: 1.45 !important; }
+.warn b { color: #111 !important; }
+.warn { background: #fff !important; }
+/* عمود الروابط مش مفيد على الورق */
+table.mt.mt-year col { width: auto !important; }
+table.mt.mt-year th:last-child, table.mt.mt-year td:last-child { display: none !important; }
+table.mt.mt-year th:nth-child(1) { width: 14% !important; }
+table.mt.mt-year th:nth-child(n+2) { width: 17.2% !important; }

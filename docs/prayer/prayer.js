@@ -206,6 +206,42 @@
     if (q) q.textContent = arNum(Math.round(qibla(city.lat, city.lng))) + '°';
   }
 
+
+  /* ---------- إمساكية رمضان: عدّاد للإفطار أو السحور ---------- */
+  if (root.RAMADAN) {
+    var rIn = document.getElementById('ram-in');
+    var rKind = document.getElementById('ram-kind');
+    var rAt = document.getElementById('ram-at');
+    var rDays = (root.RAMADAN.days || []).map(function (d) {
+      return { n: d.n, hij: d.hij, imsak: new Date(d.imsak), iftar: new Date(d.iftar) };
+    });
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var tickRam = function () {
+      var now = new Date(), next = null;
+      for (var i = 0; i < rDays.length; i++) {
+        var d = rDays[i];
+        if (now < d.imsak) { next = { kind: 'السحور', at: d.imsak, day: d }; break; }
+        if (now < d.iftar) { next = { kind: 'الإفطار', at: d.iftar, day: d }; break; }
+      }
+      if (!next) {
+        if (rIn) rIn.textContent = '—';
+        if (rKind) rKind.textContent = 'رمضان ١٤٤٨ خلص (على التاريخ المتوقع)';
+        if (rAt) rAt.textContent = '';
+        return;
+      }
+      var diff = Math.max(0, Math.round((next.at - now) / 1000));
+      var h = Math.floor(diff / 3600), mi = Math.floor((diff % 3600) / 60), se = diff % 60;
+      var txt;
+      if (h >= 24) txt = arNum(Math.floor(h / 24)) + ' يوم و' + arNum(h % 24) + ' ساعة';
+      else txt = arNum(pad(h)) + ':' + arNum(pad(mi)) + ':' + arNum(pad(se));
+      if (rIn) rIn.textContent = txt;
+      if (rKind) rKind.textContent = 'باقي على ' + next.kind + ' — ' + next.day.hij;
+      if (rAt) rAt.textContent = next.kind + ' ' + fmtTime(next.at, 'Africa/Cairo');
+    };
+    tickRam();
+    setInterval(tickRam, 1000);
+  }
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })(typeof window !== 'undefined' ? window : globalThis);

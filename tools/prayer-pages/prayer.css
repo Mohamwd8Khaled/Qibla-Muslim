@@ -1,0 +1,168 @@
+/* صفحات مواقيت الصلاة — نفس هوية موقع قبلة المسلم */
+:root{
+  --bg:#05060a; --bg2:#0a0c12; --card:rgba(255,255,255,.035); --line:rgba(232,205,133,.16);
+  --gold:#e8cd85; --gold2:#c19e45; --gold3:#a8853a; --ink:#1a1405;
+  --text:#f4f1ea; --text2:#a5a196; --text3:#77736a;
+  --r:20px; --max:880px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:Tajawal,system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:var(--gold);text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 18px}
+
+/* الشريط العلوي */
+.bar{position:sticky;top:0;z-index:20;background:rgba(5,6,10,.86);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(232,205,133,.12)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.brand{font-weight:700;font-size:16px;color:var(--text);display:flex;align-items:center;gap:8px}
+.brand b{color:var(--gold)}
+.bar nav{display:flex;gap:14px;font-size:14px}
+.bar nav a{color:var(--text2)}
+.bar nav a:hover{color:var(--gold)}
+
+/* العنوان */
+.hero{position:relative;padding:38px 0 26px;text-align:center;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-200px 0 auto 0;height:440px;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 0,rgba(232,205,133,.16),rgba(232,205,133,.04) 45%,transparent 72%)}
+.hero>*{position:relative}
+h1{font-size:clamp(26px,6vw,40px);font-weight:700;line-height:1.3;letter-spacing:-.3px}
+h1 span{background:linear-gradient(180deg,#f7e7b8,#c19e45);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--text2);font-size:15px;margin-top:10px}
+.dates{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;margin-top:14px;font-size:14px;color:var(--text3)}
+.dates b{color:var(--text2);font-weight:500}
+
+/* الصلاة القادمة */
+.next{position:relative;margin:22px auto 0;max-width:420px;border:1px solid rgba(232,205,133,.3);
+  border-radius:var(--r);padding:16px 18px;background:linear-gradient(180deg,rgba(232,205,133,.13),rgba(232,205,133,.03));
+  box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.next .lbl{display:block;font-size:12.5px;color:var(--gold);letter-spacing:.4px}
+.next .row{display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:2px}
+.next strong{font-size:26px;font-weight:700;color:#f7e7b8}
+.next .at{font-size:19px;color:var(--text);font-variant-numeric:tabular-nums}
+.next .in{font-size:14px;color:var(--text2);display:block;margin-top:2px}
+
+/* جدول المواقيت */
+.times{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:22px 0 0}
+.times li{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}
+.times .n{color:var(--text2);font-size:15px}
+.times .v{font-size:19px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.times li.is-sunrise .n,.times li.is-sunrise .v{color:var(--text3)}
+.times li.is-next{border-color:rgba(232,205,133,.55);background:rgba(232,205,133,.1)}
+.times li.is-next .n,.times li.is-next .v{color:#f7e7b8}
+.now{margin-top:14px;font-size:13.5px;color:var(--text3)}
+.now b{color:var(--text2);font-weight:500;font-variant-numeric:tabular-nums}
+
+/* الكروت */
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin:34px auto 0}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 20px;background:var(--card)}
+.card h2{font-size:17px;font-weight:700;color:var(--gold);margin-bottom:8px}
+.card p{color:var(--text2);font-size:15px}
+.card strong{color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;
+  font-size:15px;font-weight:700;padding:11px 22px;border-radius:14px;color:var(--ink);
+  background:linear-gradient(180deg,#f3e2b4,#c19e45)}
+.qibla-num{font-size:34px;font-weight:700;color:#f7e7b8;display:block;margin:6px 0 2px}
+
+/* نص */
+.prose{margin:34px auto 0;padding-bottom:10px}
+.prose h2{font-size:18px;font-weight:700;margin-bottom:8px}
+.prose p{color:var(--text2);font-size:15px;margin-bottom:12px}
+.related{margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips a{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--text2)}
+.chips a:hover{border-color:rgba(232,205,133,.5);color:var(--gold)}
+
+/* الفوتر */
+footer{border-top:1px solid rgba(232,205,133,.12);margin-top:40px;padding:24px 0 34px}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;font-size:14px}
+footer .links a{color:var(--text2)}
+footer .links a:hover{color:var(--gold)}
+footer .copy{text-align:center;color:var(--text3);font-size:13px;margin-top:12px}
+
+@media(min-width:640px){
+  .times{grid-template-columns:repeat(3,1fr)}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .grid .card:first-child{grid-column:1 / -1}
+}
+@media(prefers-reduced-motion:no-preference){
+  .times li{transition:background .2s ease,border-color .2s ease}
+}
+
+/* فهرس المدن */
+.citygrid{display:grid;grid-template-columns:1fr;gap:10px;margin:8px 0 0}
+.city{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:14px;
+  padding:13px 16px;background:var(--card);color:var(--text)}
+.city strong{font-size:17px;font-weight:700}
+.city span{font-size:13px;color:var(--text3)}
+.city:hover{border-color:rgba(232,205,133,.5);background:rgba(232,205,133,.07)}
+@media(min-width:560px){.citygrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:860px){.citygrid{grid-template-columns:repeat(3,1fr)}}
+
+/* ---- الجداول الشهرية والسنوية والإمساكية ---- */
+.sec{margin:34px auto 0}
+h2.sec{font-size:20px;font-weight:700;margin-bottom:4px}
+.sec .sub2{color:var(--text3);font-size:14px;margin:2px 0 12px}
+.tools-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 0;justify-content:center}
+.btn-sm{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:9px 18px;
+  border-radius:12px;border:1px solid rgba(232,205,133,.4);background:rgba(232,205,133,.08);color:var(--gold);cursor:pointer}
+.btn-sm:hover{background:rgba(232,205,133,.16)}
+.tblwrap{margin-top:14px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow-x:auto}
+table.mt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14.5px;font-variant-numeric:tabular-nums}
+table.mt caption{caption-side:top;text-align:right;padding:13px 15px 6px;color:var(--gold);font-weight:700;font-size:15px}
+table.mt th,table.mt td{padding:9px 8px;border-bottom:1px solid rgba(232,205,133,.1);white-space:nowrap;text-align:center}
+table.mt th{white-space:normal;line-height:1.4}
+table.mt td.hij{white-space:normal}
+table.mt thead th{color:var(--text3);font-weight:500;font-size:13px;background:rgba(255,255,255,.02)}
+table.mt tbody tr:last-child td{border-bottom:0}
+table.mt td.day{text-align:right;color:var(--text2)}
+table.mt td.hij{color:var(--text3);font-size:13.5px}
+table.mt td a{color:var(--gold)}
+table.mt tr.today td{background:rgba(232,205,133,.1);color:#f7e7b8}
+table.mt tr.today td.day,table.mt tr.today td.hij{color:#f7e7b8}
+.note{color:var(--text3);font-size:13.5px;margin-top:10px;line-height:1.9}
+.faq{margin-top:6px}
+.faq h3{font-size:16px;font-weight:700;color:var(--text);margin-top:18px}
+.faq p{color:var(--text2);font-size:15px;margin-top:4px}
+.warn{border:1px solid rgba(232,205,133,.35);border-radius:16px;padding:14px 16px;margin-top:14px;
+  background:linear-gradient(180deg,rgba(232,205,133,.1),rgba(232,205,133,.02))}
+.warn b{color:#f7e7b8}
+.warn p{color:var(--text2);font-size:14.5px;margin-top:6px}
+.cd{margin:18px auto 0;max-width:460px;border:1px solid rgba(232,205,133,.3);border-radius:var(--r);
+  padding:16px 18px;text-align:center;background:linear-gradient(180deg,rgba(232,205,133,.13),rgba(232,205,133,.03))}
+.cd .lbl{display:block;font-size:12.5px;color:var(--gold);letter-spacing:.4px}
+.cd .big{display:block;font-size:30px;font-weight:700;color:#f7e7b8;font-variant-numeric:tabular-nums;margin-top:2px}
+.cd .sm{display:block;font-size:13.5px;color:var(--text2);margin-top:4px}
+.print-only{display:none}
+
+/* ---- موبايل: الجدول بيتحول لكروت لكل يوم ---- */
+@media(max-width:560px){
+  .tblwrap{border:0;background:none;overflow:visible;border-radius:0}
+  table.mt{display:block;font-size:13px}
+  table.mt caption{display:block;padding:0 2px 8px}
+  table.mt thead{display:none}
+  table.mt tbody{display:block}
+  table.mt tr{display:grid;grid-template-columns:repeat(3,1fr);gap:7px 8px;
+    border:1px solid var(--line);border-radius:14px;background:var(--card);
+    padding:11px 13px 12px;margin-bottom:9px}
+  table.mt td{display:flex;flex-direction:column;align-items:flex-start;gap:1px;
+    border:0;padding:0;white-space:nowrap;font-size:14px;text-align:right;color:var(--text)}
+  table.mt td[data-label]:before{content:attr(data-label);color:var(--text3);font-size:11.5px;font-weight:400}
+  table.mt td.day{grid-column:1/-1;font-weight:700;color:var(--text);justify-content:flex-start;
+    border-bottom:1px solid rgba(232,205,133,.12);padding-bottom:6px;margin-bottom:2px}
+  table.mt td.date{color:var(--text2);font-size:13px}
+  table.mt td.hij{color:var(--text3);font-size:13px}
+  table.mt td.lk{align-items:flex-end}
+  table.mt tr.today{border-color:rgba(232,205,133,.55);background:rgba(232,205,133,.1)}
+  table.mt tr.today td{color:#f7e7b8}
+  table.mt tr.today td[data-label]:before,table.mt tr.today td.hij,table.mt tr.today td.date{color:rgba(247,231,184,.7)}
+  table.mt:not(.mt-year) tr>td:nth-child(2){grid-column:1/2}
+  table.mt:not(.mt-year) tr>td:nth-child(3){grid-column:2/4}
+  table.mt td.fast{grid-column:2/4;flex-direction:row;align-items:baseline;gap:8px}
+  table.mt.mt-year tr{grid-template-columns:repeat(2,1fr)}
+}

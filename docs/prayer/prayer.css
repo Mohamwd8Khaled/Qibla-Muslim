@@ -106,3 +106,66 @@ footer .copy{text-align:center;color:var(--text3);font-size:13px;margin-top:12px
 .city:hover{border-color:rgba(232,205,133,.5);background:rgba(232,205,133,.07)}
 @media(min-width:560px){.citygrid{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:860px){.citygrid{grid-template-columns:repeat(3,1fr)}}
+
+/* ---- الجداول الشهرية والسنوية والإمساكية ---- */
+.sec{margin:34px auto 0}
+h2.sec{font-size:20px;font-weight:700;margin-bottom:4px}
+.sec .sub2{color:var(--text3);font-size:14px;margin:2px 0 12px}
+.tools-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 0;justify-content:center}
+.btn-sm{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:9px 18px;
+  border-radius:12px;border:1px solid rgba(232,205,133,.4);background:rgba(232,205,133,.08);color:var(--gold);cursor:pointer}
+.btn-sm:hover{background:rgba(232,205,133,.16)}
+.tblwrap{margin-top:14px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow-x:auto}
+table.mt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14.5px;font-variant-numeric:tabular-nums}
+table.mt caption{caption-side:top;text-align:right;padding:13px 15px 6px;color:var(--gold);font-weight:700;font-size:15px}
+table.mt th,table.mt td{padding:9px 8px;border-bottom:1px solid rgba(232,205,133,.1);white-space:nowrap;text-align:center}
+table.mt th{white-space:normal;line-height:1.4}
+table.mt td.hij{white-space:normal}
+table.mt thead th{color:var(--text3);font-weight:500;font-size:13px;background:rgba(255,255,255,.02)}
+table.mt tbody tr:last-child td{border-bottom:0}
+table.mt td.day{text-align:right;color:var(--text2)}
+table.mt td.hij{color:var(--text3);font-size:13.5px}
+table.mt td a{color:var(--gold)}
+table.mt tr.today td{background:rgba(232,205,133,.1);color:#f7e7b8}
+table.mt tr.today td.day,table.mt tr.today td.hij{color:#f7e7b8}
+.note{color:var(--text3);font-size:13.5px;margin-top:10px;line-height:1.9}
+.faq{margin-top:6px}
+.faq h3{font-size:16px;font-weight:700;color:var(--text);margin-top:18px}
+.faq p{color:var(--text2);font-size:15px;margin-top:4px}
+.warn{border:1px solid rgba(232,205,133,.35);border-radius:16px;padding:14px 16px;margin-top:14px;
+  background:linear-gradient(180deg,rgba(232,205,133,.1),rgba(232,205,133,.02))}
+.warn b{color:#f7e7b8}
+.warn p{color:var(--text2);font-size:14.5px;margin-top:6px}
+.cd{margin:18px auto 0;max-width:460px;border:1px solid rgba(232,205,133,.3);border-radius:var(--r);
+  padding:16px 18px;text-align:center;background:linear-gradient(180deg,rgba(232,205,133,.13),rgba(232,205,133,.03))}
+.cd .lbl{display:block;font-size:12.5px;color:var(--gold);letter-spacing:.4px}
+.cd .big{display:block;font-size:30px;font-weight:700;color:#f7e7b8;font-variant-numeric:tabular-nums;margin-top:2px}
+.cd .sm{display:block;font-size:13.5px;color:var(--text2);margin-top:4px}
+.print-only{display:none}
+
+/* ---- موبايل: الجدول بيتحول لكروت لكل يوم ---- */
+@media(max-width:560px){
+  .tblwrap{border:0;background:none;overflow:visible;border-radius:0}
+  table.mt{display:block;font-size:13px}
+  table.mt caption{display:block;padding:0 2px 8px}
+  table.mt thead{display:none}
+  table.mt tbody{display:block}
+  table.mt tr{display:grid;grid-template-columns:repeat(3,1fr);gap:7px 8px;
+    border:1px solid var(--line);border-radius:14px;background:var(--card);
+    padding:11px 13px 12px;margin-bottom:9px}
+  table.mt td{display:flex;flex-direction:column;align-items:flex-start;gap:1px;
+    border:0;padding:0;white-space:nowrap;font-size:14px;text-align:right;color:var(--text)}
+  table.mt td[data-label]:before{content:attr(data-label);color:var(--text3);font-size:11.5px;font-weight:400}
+  table.mt td.day{grid-column:1/-1;font-weight:700;color:var(--text);justify-content:flex-start;
+    border-bottom:1px solid rgba(232,205,133,.12);padding-bottom:6px;margin-bottom:2px}
+  table.mt td.date{color:var(--text2);font-size:13px}
+  table.mt td.hij{color:var(--text3);font-size:13px}
+  table.mt td.lk{align-items:flex-end}
+  table.mt tr.today{border-color:rgba(232,205,133,.55);background:rgba(232,205,133,.1)}
+  table.mt tr.today td{color:#f7e7b8}
+  table.mt tr.today td[data-label]:before,table.mt tr.today td.hij,table.mt tr.today td.date{color:rgba(247,231,184,.7)}
+  table.mt:not(.mt-year) tr>td:nth-child(2){grid-column:1/2}
+  table.mt:not(.mt-year) tr>td:nth-child(3){grid-column:2/4}
+  table.mt td.fast{grid-column:2/4;flex-direction:row;align-items:baseline;gap:8px}
+  table.mt.mt-year tr{grid-template-columns:repeat(2,1fr)}
+}
