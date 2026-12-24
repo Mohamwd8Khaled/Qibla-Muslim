@@ -96,3 +96,13 @@ footer .copy{text-align:center;color:var(--text3);font-size:13px;margin-top:12px
 @media(prefers-reduced-motion:no-preference){
   .times li{transition:background .2s ease,border-color .2s ease}
 }
+
+/* فهرس المدن */
+.citygrid{display:grid;grid-template-columns:1fr;gap:10px;margin:8px 0 0}
+.city{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:14px;
+  padding:13px 16px;background:var(--card);color:var(--text)}
+.city strong{font-size:17px;font-weight:700}
+.city span{font-size:13px;color:var(--text3)}
+.city:hover{border-color:rgba(232,205,133,.5);background:rgba(232,205,133,.07)}
+@media(min-width:560px){.citygrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:860px){.citygrid{grid-template-columns:repeat(3,1fr)}}
